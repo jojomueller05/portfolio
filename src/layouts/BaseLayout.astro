@@ -4,27 +4,87 @@ import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 
 const {
-	title = "J.J. Müller — Full Stack Developer",
+	title = "J.J. Müller — Junior Full Stack Developer",
 	description = "Joël Julien Müller, Junior Full Stack Developer with a passion for building reliable and innovative applications.",
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(`${base}og-image.png`, Astro.site);
+const homeUrl = new URL(base, Astro.site);
+
+const person = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: "Joël Julien Müller",
+	jobTitle: "Junior Full Stack Developer",
+	url: homeUrl.href,
+	image: socialImage.href,
+	sameAs: [
+		"https://www.linkedin.com/in/jo%C3%ABl-julien-m%C3%BCller-27029222b/",
+		"https://github.com/jojomueller05",
+	],
+};
 ---
+
 <!doctype html>
 <html lang="en" class="scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧙‍♂️</text></svg>" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" content="#1e1e2e" />
+		<meta name="author" content="Joël Julien Müller" />
+		<meta name="robots" content="index, follow" />
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+
 		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Joël Julien Müller" />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta name="twitter:card" content="summary" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={socialImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Joël Julien Müller — Junior Full Stack Developer" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialImage} />
+
+		<link rel="me" href="https://www.linkedin.com/in/jo%C3%ABl-julien-m%C3%BCller-27029222b/" />
+		<link rel="me" href="https://github.com/jojomueller05" />
+
+		<link
+			rel="preload"
+			href={`${base}fonts/JetBrainsMonoNerdFont-Regular.woff2`}
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href={`${base}fonts/LilyScriptOne-Regular.woff2`}
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+
 		<title>{title}</title>
+
+		<script type="application/ld+json" set:html={JSON.stringify(person)} />
 		<script is:inline>document.documentElement.classList.add("js");</script>
 	</head>
 	<body class="min-h-screen bg-mocha-base text-mocha-text antialiased">
+		<a
+			href="#main"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-mocha-text focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-mocha-base"
+		>
+			Skip to content
+		</a>
 		<Navbar />
 		<slot />
 		<script>

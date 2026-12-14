@@ -1,28 +1,156 @@
 ---
 import { Image } from "astro:assets";
-
-const skillItemClasses =
-    "group relative flex aspect-square flex-col items-center justify-center gap-3 rounded-2xl border border-mocha-surface1/70 bg-mocha-surface0/50 p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-mocha-surface2 hover:bg-mocha-surface0 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)]";
-const skillImageClasses =
-    "h-12 w-12 object-contain transition-transform duration-300 group-hover:scale-110 md:h-14 md:w-14";
-const skillHeadingClasses =
-    "text-sm font-medium text-mocha-subtext1 transition-colors duration-300 group-hover:text-mocha-text md:text-base";
+import type { ImageMetadata } from "astro";
+import {
+    siAlpinedotjs,
+    siAstro,
+    siCss,
+    siDocker,
+    siGit,
+    siHtml5,
+    siJavascript,
+    siLaravel,
+    siLinux,
+    siPhp,
+    siPython,
+    siTypescript,
+} from "simple-icons";
+import type { SimpleIcon } from "simple-icons";
 
 import csharp from "../assets/img/c-sharp.png";
 import java from "../assets/img/java.png";
-import php from "../assets/img/php.png";
-
-import js from "../assets/img/js.png";
-import python from "../assets/img/python.png";
-import htmlCss from "../assets/img/html-css.png";
-
-import linux from "../assets/img/linux.png";
 import shell from "../assets/img/terminal.png";
-import docker from "../assets/img/docker.png";
-
-import git from "../assets/img/git.png";
 import sql from "../assets/img/sql.png";
 import networking from "../assets/img/networking.png";
+
+type Logo =
+    | { kind: "brand"; icon: SimpleIcon }
+    | { kind: "image"; src: ImageMetadata; invert?: boolean };
+
+interface SkillItem {
+    label: string;
+    text: string;
+    logos: Logo[];
+}
+
+const brand = (icon: SimpleIcon): Logo => ({ kind: "brand", icon });
+const image = (src: ImageMetadata, invert = false): Logo => ({ kind: "image", src, invert });
+
+// Brand colors need a little help on the dark background.
+const luminance = (hex: string) => {
+    const value = parseInt(hex, 16);
+    const channels = [(value >> 16) & 255, (value >> 8) & 255, value & 255].map((channel) => {
+        const normalized = channel / 255;
+        return normalized <= 0.03928
+            ? normalized / 12.92
+            : ((normalized + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+};
+
+const readableColor = (hex: string) => {
+    if (luminance(hex) >= 0.22) return `#${hex}`;
+
+    const value = parseInt(hex, 16);
+    const channels = [(value >> 16) & 255, (value >> 8) & 255, value & 255].map((channel) =>
+        Math.round(channel + (255 - channel) * 0.45),
+    );
+    return `#${channels.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
+};
+
+const groups = [
+    {
+        group: "Languages & databases",
+        icon: "bi-braces",
+        accent: "border-mocha-red/25 bg-mocha-red/10 text-mocha-red",
+        glow: "bg-mocha-red/10",
+        items: [
+            {
+                label: "PHP",
+                text: "My strongest language. I learned it in school and built a club website with Slim PHP.",
+                logos: [brand(siPhp)],
+            },
+            {
+                label: "C#",
+                text: "Used professionally at Lehner-Versand AG.",
+                logos: [image(csharp)],
+            },
+            {
+                label: "JavaScript / TypeScript",
+                text: "Built interactive interfaces with Alpine.js.",
+                logos: [brand(siTypescript)],
+            },
+            {
+                label: "Java",
+                text: "Used in school projects to learn OOP fundamentals.",
+                logos: [image(java)],
+            },
+            {
+                label: "Python",
+                text: "My go-to for quick prototypes with Flask and SQLAlchemy. I've also used Locust for stress testing and built small utilities with it.",
+                logos: [brand(siPython)],
+            },
+            {
+                label: "SQL",
+                text: "Worked with MariaDB, MSSQL and SQLite.",
+                logos: [image(sql)],
+            },
+            {
+                label: "HTML & CSS",
+                text: "The fundamentals, plus Tailwind CSS and Bootstrap 5.",
+                logos: [brand(siCss)],
+            },
+        ] satisfies SkillItem[],
+    },
+    {
+        group: "Frameworks, tools & infrastructure",
+        icon: "bi-hdd-network",
+        accent: "border-mocha-peach/25 bg-mocha-peach/10 text-mocha-peach",
+        glow: "bg-mocha-peach/10",
+        items: [
+            {
+                label: "Laravel & Slim PHP",
+                text: "Built full applications at work and in personal projects.",
+                logos: [brand(siLaravel)],
+            },
+            {
+                label: "Astro",
+                text: "Used to build static sites quickly.",
+                logos: [brand(siAstro)],
+            },
+            {
+                label: "Alpine.js",
+                text: "Used alongside templating engines like Blade.",
+                logos: [brand(siAlpinedotjs)],
+            },
+            {
+                label: "Linux servers",
+                text: "Worked with Linux servers for hosting and development.",
+                logos: [brand(siLinux)],
+            },
+            {
+                label: "Docker & Docker Compose",
+                text: "Used for local development environments and to host various services.",
+                logos: [brand(siDocker)],
+            },
+            {
+                label: "Git",
+                text: "Version control across all of my projects.",
+                logos: [brand(siGit)],
+            },
+            {
+                label: "PowerShell & Bash",
+                text: "Administered Microsoft services such as Active Directory and wrote simple automation scripts.",
+                logos: [image(shell, true)],
+            },
+            {
+                label: "Networking",
+                text: "Worked with DHCP, DNS, IPv4/IPv6, firewall configuration and nginx.",
+                logos: [image(networking, true)],
+            },
+        ] satisfies SkillItem[],
+    },
+];
 ---
 
 <section id="skills" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:px-8 md:py-32">
@@ -31,65 +159,62 @@ import networking from "../assets/img/networking.png";
         <div class="mt-5 h-px w-16 bg-gradient-to-r from-mocha-red/70 to-transparent"></div>
     </div>
 
-    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6">
-        <div class={skillItemClasses}>
-            <Image src={csharp} width={csharp.width} height={csharp.height} alt="Csharp logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>CSharp</h3>
-        </div>
+    <div class="grid gap-5 lg:grid-cols-2 lg:gap-6">
+        {groups.map((group, groupIndex) => (
+            <div
+                class="reveal relative overflow-hidden rounded-3xl border border-mocha-surface1/70 bg-mocha-surface0/40 p-6 md:p-8"
+                style={`transition-delay:${groupIndex * 100}ms`}
+            >
+                <div
+                    aria-hidden="true"
+                    class={`pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full blur-3xl ${group.glow}`}
+                ></div>
 
-        <div class={skillItemClasses}>
-            <Image src={java} width={java.width} height={java.height} alt="Java logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>Java</h3>
-        </div>
+                <header class="relative flex items-center gap-3">
+                    <span
+                        class={`flex h-10 w-10 items-center justify-center rounded-xl border ${group.accent}`}
+                    >
+                        <i class={`bi ${group.icon} text-lg`} aria-hidden="true"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-lg font-semibold text-mocha-text">{group.group}</h3>
+                    </div>
+                </header>
 
-        <div class={skillItemClasses}>
-            <Image src={php} width={php.width} height={php.height} alt="PHP logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>PHP</h3>
-        </div>
+                <ul class="relative mt-5 divide-y divide-mocha-surface1/50">
+                    {group.items.map((item) => (
+                        <li class="group flex gap-4 py-4 first:pt-5 last:pb-0 md:gap-5">
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-mocha-surface1/60 bg-mocha-base/60 transition-transform duration-300 group-hover:scale-105">
+                                {item.logos.map((logo) =>
+                                    logo.kind === "brand" ? (
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            class={`${item.logos.length > 1 ? "h-5 w-5" : "h-6 w-6"} shrink-0`}
+                                            style={`color:${readableColor(logo.icon.hex)}`}
+                                            aria-hidden="true"
+                                        >
+                                            <path fill="currentColor" d={logo.icon.path} />
+                                        </svg>
+                                    ) : (
+                                        <Image
+                                            src={logo.src}
+                                            width={logo.src.width}
+                                            height={logo.src.height}
+                                            alt=""
+                                            class={`${item.logos.length > 1 ? "h-5 w-5" : "h-7 w-7"} shrink-0 object-contain ${logo.invert ? "invert opacity-80" : ""}`}
+                                        />
+                                    ),
+                                )}
+                            </span>
 
-        <div class={skillItemClasses}>
-            <Image src={js} width={js.width} height={js.height} alt="JavaScript logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>JavaScript</h3>
-        </div>
-
-        <div class={skillItemClasses}>
-            <Image src={python} width={python.width} height={python.height} alt="Python logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>Python</h3>
-        </div>
-
-        <div class={skillItemClasses}>
-            <Image src={htmlCss} width={htmlCss.width} height={htmlCss.height} alt="HTML & CSS logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>HTML & CSS</h3>
-        </div>
-
-        <div class={skillItemClasses}>
-            <Image src={linux} width={linux.width} height={linux.height} alt="Linux logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>Linux</h3>
-        </div>
-
-        <div class={skillItemClasses}>
-            <Image src={shell} width={shell.width} height={shell.height} alt="Powershell & Bash logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>Powershell & Bash</h3>
-        </div>
-
-        <div class={skillItemClasses}>
-            <Image src={docker} width={docker.width} height={docker.height} alt="Docker logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>Docker</h3>
-        </div>
-
-        <div class={skillItemClasses}>
-            <Image src={networking} width={networking.width} height={networking.height} alt="Networking logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>Networking</h3>
-        </div>
-
-        <div class={skillItemClasses}>
-            <Image src={git} width={git.width} height={git.height} alt="Git logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>Git</h3>
-        </div>
-
-        <div class={skillItemClasses}>
-            <Image src={sql} width={sql.width} height={sql.height} alt="SQL logo" class={skillImageClasses} />
-            <h3 class={skillHeadingClasses}>SQL</h3>
-        </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-medium text-mocha-text md:text-base">{item.label}</p>
+                                <p class="mt-1 text-sm leading-relaxed text-mocha-subtext1">{item.text}</p>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))}
     </div>
 </section>

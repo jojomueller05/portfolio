@@ -3,7 +3,7 @@ title: "Sportschützen Menziken: A Modern Website for a Sports Club"
 description: "Building a custom website with PHP, Slim, and Tailwind CSS under tight hosting constraints."
 date: "2024-01-01"
 tags: ["Web Development", "PHP", "Slim", "Tailwind CSS", "Alpine.js", "Astro"]
-liveUrl: "http://www.sportschuetzen-menziken.ch"
+liveUrl: "https://www.sportschuetzen-menziken.ch"
 ---
 
 ![Screenshot of the homepage](/portfolio/img/schuetzen-website-home.png)
@@ -132,6 +132,6 @@ This was a headache that a VPS would have avoided entirely, but solving it was s
 
 This project was a valuable learning experience. I gained a deep appreciation for the simplicity of Slim PHP and the power of modern frontend tools like Tailwind and Alpine.js even within the tight confines of a cPanel‑based hosting plan.
 
-The project is currently in a final testing phase with a select group of club members to ensure everything runs smoothly in the live environment. Based on the initial positive feedback and successful completion of this staging period, the site is slated to go fully public as the club's primary web presence.
+The site is now live at [sportschuetzen-menziken.ch](https://www.sportschuetzen-menziken.ch) and serves as the club's primary web presence.
 
 The only remaining technical friction point is handling database migrations manually. If the club eventually moves to a more flexible hosting platform, that's the first thing I'll automate. Despite the constraints, the result is a fast, secure, and fully custom website that meets the club's needs and can be managed by non‑technical members. It was a satisfying blend of pragmatic engineering and real‑world problem solving.

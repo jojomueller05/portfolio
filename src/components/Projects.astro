@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 
-const projects = await getCollection("projects");
+const projects = (await getCollection("projects")).sort((a, b) =>
+    b.data.date.localeCompare(a.data.date),
+);
 const base = import.meta.env.BASE_URL;
 ---
 

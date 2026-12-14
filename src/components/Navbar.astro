@@ -1,6 +1,7 @@
 ---
 const base = import.meta.env.BASE_URL;
-const linkedin = "https://www.linkedin.com/in/joël-julien-müller-27029222b";
+const linkedin = "https://www.linkedin.com/in/jo%C3%ABl-julien-m%C3%BCller-27029222b/";
+const github = "https://github.com/jojomueller05";
 
 const links = [
 	{ href: `${base}#about`, label: "About", hover: "hover:text-mocha-sky", underline: "bg-mocha-sky" },
@@ -42,6 +43,16 @@ const links = [
             </ul>
 
             <div class="flex items-center gap-2">
+                <a
+                    href={github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    class="hidden h-10 w-10 items-center justify-center rounded-full border border-mocha-surface1 text-mocha-subtext1 transition-all duration-200 hover:-translate-y-0.5 hover:border-mocha-lavender/50 hover:bg-mocha-surface0 hover:text-mocha-lavender lg:flex"
+                >
+                    <i class="bi bi-github text-lg" aria-hidden="true"></i>
+                </a>
+
                 <a
                     href={linkedin}
                     target="_blank"
@@ -91,7 +102,16 @@ const links = [
                     </a>
                 </li>
             ))}
-            <li class="mt-4 flex justify-center">
+            <li class="mt-4 flex justify-center gap-3">
+                <a
+                    href={github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    class="flex h-14 w-14 items-center justify-center rounded-full border border-mocha-lavender/30 bg-mocha-lavender/10 text-mocha-lavender transition-colors duration-200 hover:bg-mocha-lavender/20"
+                >
+                    <i class="bi bi-github text-2xl" aria-hidden="true"></i>
+                </a>
                 <a
                     href={linkedin}
                     target="_blank"

@@ -123,14 +123,16 @@ html {
 
 @font-face {
     font-family: 'JetBrainsMono';
-    src: url('/fonts/JetBrainsMonoNerdFont-Regular.ttf') format('truetype');
+    src: url('/fonts/JetBrainsMonoNerdFont-Regular.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'LilyScriptOne';
-    src: url('/fonts/LilyScriptOne-Regular.ttf') format('truetype');
+    src: url('/fonts/LilyScriptOne-Regular.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }

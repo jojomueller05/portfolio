@@ -3,7 +3,7 @@ title: "Rescuing a Playlist from an Abandoned Music App"
 description: "Exporting a playlist from an app that isn't in the Play Store anymore, using ADB, Python and a screen scraper"
 date: "2026-11-15"
 tags: ["Python", "ADB", "Android", "UI Automation", "SQLite", "yt-dlp"]
-liveUrl: "https://github.com/jojomueller05/playlist-downloader"
+repoUrl: "https://github.com/jojomueller05/playlist-downloader"
 ---
 
 When I got my first smartphone, streaming services like Spotify or Apple Music weren't really a thing yet. Back then, there were apps that let you build playlists out of YouTube videos, and they were great. You searched for a song, added it to a list, and it just played. I liked mine so much that I kept using one all the way until this year.
